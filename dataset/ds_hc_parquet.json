@@ -1,0 +1,78 @@
+{
+	"name": "ds_hc_parquet",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_GEN2",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"folderpath": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"folderPath": {
+					"value": "@dataset().folderpath",
+					"type": "Expression"
+				},
+				"fileSystem": "raw"
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": [
+			{
+				"name": "appointment_id",
+				"type": "INT64"
+			},
+			{
+				"name": "patient_id",
+				"type": "INT64"
+			},
+			{
+				"name": "provider_id",
+				"type": "INT32"
+			},
+			{
+				"name": "department_id",
+				"type": "INT32"
+			},
+			{
+				"name": "scheduled_at",
+				"type": "INT96"
+			},
+			{
+				"name": "booked_at",
+				"type": "INT96"
+			},
+			{
+				"name": "checked_in_at",
+				"type": "INT96"
+			},
+			{
+				"name": "seen_at",
+				"type": "INT96"
+			},
+			{
+				"name": "status",
+				"type": "UTF8"
+			},
+			{
+				"name": "updated_at",
+				"type": "INT96"
+			},
+			{
+				"name": "is_deleted",
+				"type": "BOOLEAN"
+			},
+			{
+				"name": "batch_id",
+				"type": "UTF8"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

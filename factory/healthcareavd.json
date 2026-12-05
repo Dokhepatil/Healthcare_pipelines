@@ -1,0 +1,16 @@
+{
+	"name": "healthcareavd",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "d0a91a8c-dc24-45cc-84ef-04eb40c23854",
+		"tenantId": "55818e2c-9714-45bd-bd16-d74544c079f7"
+	}
+}

@@ -1,0 +1,86 @@
+{
+	"name": "DS_SQL_AUDIT",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AZURE_SQL",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "audit_id",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "pipeline_run_id",
+				"type": "varchar"
+			},
+			{
+				"name": "batch_id",
+				"type": "varchar"
+			},
+			{
+				"name": "source_schema",
+				"type": "varchar"
+			},
+			{
+				"name": "source_table",
+				"type": "varchar"
+			},
+			{
+				"name": "load_type",
+				"type": "varchar"
+			},
+			{
+				"name": "load_status",
+				"type": "varchar"
+			},
+			{
+				"name": "rows_read",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "rows_copied",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "watermark_from",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "watermark_to",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "start_time",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "end_time",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "error_message",
+				"type": "varchar"
+			},
+			{
+				"name": "created_at",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": "control",
+			"table": "pipeline_audit"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
