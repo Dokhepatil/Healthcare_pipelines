@@ -1,5 +1,5 @@
 {
-	"name": "pl_hc_sql_to_silver",
+	"name": "pl_hc_sql_to_gold",
 	"properties": {
 		"activities": [
 			{
@@ -210,7 +210,7 @@
 				"type": "SqlServerStoredProcedure",
 				"dependsOn": [
 					{
-						"activity": "LoadSilver",
+						"activity": "LoadGold",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -367,6 +367,33 @@
 							"type": "Expression"
 						}
 					}
+				},
+				"linkedServiceName": {
+					"referenceName": "AzureDatabricks1",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "LoadGold",
+				"type": "DatabricksNotebook",
+				"dependsOn": [
+					{
+						"activity": "LoadSilver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"notebookPath": "/healthcare/gold_healthcare"
 				},
 				"linkedServiceName": {
 					"referenceName": "AzureDatabricks1",
